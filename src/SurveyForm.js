@@ -69,7 +69,7 @@ const SurveyForm = () => {
         
         <form onSubmit={handleSubmit} style={styles.form}>
           <div style={styles.fieldGroup}>
-            <label style={styles.label}>Desired Internship Field: </label>
+            <span style={styles.label}>Desired Internship Field: </span>
             <select name="field" value={formData.field} onChange={handleChange} style={styles.select} required>
               <option value="">Select</option>
               <option value="Tech">Tech</option>
@@ -85,7 +85,7 @@ const SurveyForm = () => {
           </div>
 
           <div style={styles.fieldGroup}>
-            <label style={styles.label}>Internship Location: </label>
+            <span style={styles.label}>Internship Location: </span>
             <select name="location" value={formData.location} onChange={handleChange} style={styles.select} required>
               <option value="">Select</option>
               <option value="Local">Local</option>
@@ -95,8 +95,8 @@ const SurveyForm = () => {
           </div>
 
           <div style={styles.fieldGroup}>
-            <label style={styles.label}>Availability: </label>
-            <div style={styles.checkboxGrid}>
+            <div style={styles.label}>Availability: </div>
+            <div style={styles.availabilityGrid}>
               {months.map((month) => (
                 <label key={month} style={styles.checkboxLabel}>
                   <input
@@ -107,14 +107,14 @@ const SurveyForm = () => {
                     onChange={handleChange}
                     style={styles.checkbox}
                   />
-                  {month}
+                  <span style={styles.monthText}>{month}</span>
                 </label>
               ))}
             </div>
           </div>
 
           <div style={styles.fieldGroup}>
-            <label style={styles.label}>Hours per Week: </label>
+            <span style={styles.label}>Hours per Week: </span>
             <select name="hours" value={formData.hours} onChange={handleChange} style={styles.select} required>
               <option value="">Select</option>
               <option value="5-10">5–10 hours</option>
@@ -126,7 +126,7 @@ const SurveyForm = () => {
           </div>
 
           <div style={styles.fieldGroup}>
-            <label style={styles.label}>Paid: </label>
+            <span style={styles.label}>Paid: </span>
             <div style={styles.radioGroup}>
               <label style={styles.radioLabel}>
                 <input
@@ -137,7 +137,7 @@ const SurveyForm = () => {
                   onChange={handleChange}
                   style={styles.radio}
                 />
-                Yes
+                <span>Yes</span>
               </label>
               <label style={styles.radioLabel}>
                 <input
@@ -148,14 +148,14 @@ const SurveyForm = () => {
                   onChange={handleChange}
                   style={styles.radio}
                 />
-                No
+                <span>No</span>
               </label>
             </div>
           </div>
 
           <div style={styles.fieldGroup}>
-            <label style={styles.label}>Company Size in Employees: </label>
-            <div style={styles.checkboxRow}>
+            <div style={styles.label}>Company Size in Employees: </div>
+            <div style={styles.companySizeRow}>
               <label style={styles.checkboxLabel}>
                 <input
                   type="checkbox"
@@ -165,7 +165,7 @@ const SurveyForm = () => {
                   onChange={handleChange}
                   style={styles.checkbox}
                 />
-                Small(25-50)
+                <span>Small(25-50)</span>
               </label>
               <label style={styles.checkboxLabel}>
                 <input
@@ -176,7 +176,7 @@ const SurveyForm = () => {
                   onChange={handleChange}
                   style={styles.checkbox}
                 />
-                Medium(50-100)
+                <span>Medium(50-100)</span>
               </label>
               <label style={styles.checkboxLabel}>
                 <input
@@ -187,7 +187,7 @@ const SurveyForm = () => {
                   onChange={handleChange}
                   style={styles.checkbox}
                 />
-                Large(100+)
+                <span>Large(100+)</span>
               </label>
               <label style={styles.checkboxLabel}>
                 <input
@@ -198,13 +198,13 @@ const SurveyForm = () => {
                   onChange={handleChange}
                   style={styles.checkbox}
                 />
-                Any
+                <span>Any</span>
               </label>
             </div>
           </div>
 
           <div style={styles.fieldGroup}>
-            <label style={styles.label}>Year: </label>
+            <span style={styles.label}>Year: </span>
             <select name="year" value={formData.year} onChange={handleChange} style={styles.select} required>
               <option value="">Select</option>
               <option value="Freshman">Freshman</option>
@@ -234,8 +234,8 @@ const styles = {
     backgroundColor: "#f3f3f3",
     display: "flex",
     justifyContent: "center",
-    alignItems: "center",
-    padding: "20px",
+    alignItems: "flex-start",
+    padding: "40px 20px",
     fontFamily: "'Maven Pro', sans-serif",
   },
   card: {
@@ -244,10 +244,10 @@ const styles = {
     borderRadius: "20px",
     boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
     width: "100%",
-    maxWidth: "800px",
+    maxWidth: "900px",
   },
   title: {
-    fontSize: "36px",
+    fontSize: "32px",
     fontWeight: "700",
     marginBottom: "30px",
     color: "#333",
@@ -255,66 +255,75 @@ const styles = {
   form: {
     display: "flex",
     flexDirection: "column",
-    gap: "20px",
+    gap: "16px",
   },
   fieldGroup: {
     display: "flex",
-    flexDirection: "column",
-    gap: "8px",
+    alignItems: "flex-start",
+    marginBottom: "16px",
   },
   label: {
     fontSize: "16px",
     fontWeight: "400",
     color: "#333",
-    display: "inline-block",
+    minWidth: "200px",
+    paddingTop: "8px",
   },
   select: {
-    padding: "8px 12px",
+    padding: "6px 8px",
     fontSize: "14px",
-    border: "1px solid #ccc",
+    border: "1px solid #999",
     borderRadius: "4px",
     backgroundColor: "white",
-    width: "150px",
-    display: "inline-block",
-    marginLeft: "10px",
+    width: "120px",
   },
-  checkboxGrid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(4, 1fr)",
-    gap: "8px",
+  availabilityGrid: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "8px 16px",
+    alignItems: "center",
     marginTop: "8px",
   },
-  checkboxRow: {
+  companySizeRow: {
     display: "flex",
-    gap: "20px",
-    flexWrap: "wrap",
+    gap: "16px",
+    alignItems: "center",
     marginTop: "8px",
   },
   checkboxLabel: {
     display: "flex",
     alignItems: "center",
-    gap: "6px",
+    gap: "4px",
     fontSize: "14px",
     color: "#333",
-    fontStyle: "italic",
+    cursor: "pointer",
   },
   checkbox: {
     margin: 0,
+    width: "16px",
+    height: "16px",
+  },
+  monthText: {
+    fontStyle: "italic",
   },
   radioGroup: {
     display: "flex",
-    gap: "20px",
+    gap: "16px",
+    alignItems: "center",
     marginTop: "8px",
   },
   radioLabel: {
     display: "flex",
     alignItems: "center",
-    gap: "6px",
+    gap: "4px",
     fontSize: "14px",
     color: "#333",
+    cursor: "pointer",
   },
   radio: {
     margin: 0,
+    width: "16px",
+    height: "16px",
   },
   bottomSection: {
     textAlign: "center",
