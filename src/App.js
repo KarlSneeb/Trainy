@@ -12,7 +12,6 @@ function App() {
   return (
     <Router>
       <div className="App">
-        <h1 className="app-title">Welcome to Trainy</h1>
         <Routes>
           <Route path="/" element={<LoginScreen />} />
           <Route path="/register" element={<RegisterScreen />} />
