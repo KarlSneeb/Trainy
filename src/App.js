@@ -1,19 +1,28 @@
-import React, { useState } from "react";
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import LoginScreen from "./LoginScreen";
 import RegisterScreen from "./RegisterScreen";
+import MainPage from "./MainPage";
+import UserProfileForm from "./UserProfileForm";
+import SurveyChoiceScreen from "./SurveyChoiceScreen";
+import SurveyForm from "./SurveyForm";
 import "./styles.css";
 
 function App() {
-  const [showRegister, setShowRegister] = useState(false);
-
   return (
-    <div className="App">
-      {showRegister ? (
-        <RegisterScreen onShowLogin={() => setShowRegister(false)} />
-      ) : (
-        <LoginScreen onShowRegister={() => setShowRegister(true)} />
-      )}
-    </div>
+    <Router>
+      <div className="App">
+        <h1 className="app-title">Welcome to Trainy</h1>
+        <Routes>
+          <Route path="/" element={<LoginScreen />} />
+          <Route path="/register" element={<RegisterScreen />} />
+          <Route path="/main" element={<MainPage />} />
+          <Route path="/profile" element={<UserProfileForm />} />
+          <Route path="/choose" element={<SurveyChoiceScreen />} />
+          <Route path="/survey" element={<SurveyForm />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 
