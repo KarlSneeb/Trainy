@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
@@ -51,30 +52,89 @@ const LoginScreen = () => {
   };
 
   return (
-    <div className="container">
-      <div className="card">
-        <h2>Welcome Back</h2>
+    <div style={styles.page}>
+      <h2 style={styles.welcome}>Welcome to InternLink</h2>
+      <div style={styles.card}>
+        <h3 style={styles.title}>Login</h3>
         <form onSubmit={handleLogin}>
           <input
             type="email"
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            style={styles.input}
           />
           <input
             type="password"
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            style={styles.input}
           />
-          <button type="submit">Login</button>
+          <p style={styles.linkText}>
+            New to InternLink? Make account in 1 minute for free!
+          </p>
+          <button type="submit" style={styles.button}>
+            Lets Go!
+          </button>
         </form>
-        <p className="link-text" onClick={goToRegister}>
-          Don't have an account? Sign up!
-        </p>
       </div>
     </div>
   );
+};
+
+const styles = {
+  page: {
+    maxWidth: "350px",
+    margin: "40px auto",
+    fontFamily: "'Maven Pro', sans-serif",
+  },
+  welcome: {
+    fontWeight: "600",
+    fontSize: "18px",
+    marginBottom: "20px",
+    textAlign: "center",
+  },
+  card: {
+    backgroundColor: "white",
+    padding: "25px 30px",
+    borderRadius: "30px",
+    boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+  },
+  title: {
+    fontWeight: "600",
+    fontSize: "20px",
+    marginBottom: "15px",
+    textAlign: "center",
+  },
+  input: {
+    width: "100%",
+    padding: "10px 15px",
+    marginBottom: "12px",
+    borderRadius: "8px",
+    border: "none",
+    backgroundColor: "#f0f0f0",
+    fontSize: "15px",
+    boxSizing: "border-box",
+  },
+  linkText: {
+    color: "green",
+    fontSize: "14px",
+    marginBottom: "20px",
+    textAlign: "center",
+    cursor: "pointer",
+  },
+  button: {
+    width: "100%",
+    padding: "12px",
+    backgroundColor: "green",
+    color: "white",
+    fontWeight: "700",
+    fontSize: "16px",
+    borderRadius: "8px",
+    border: "none",
+    cursor: "pointer",
+  },
 };
 
 export default LoginScreen;
