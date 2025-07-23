@@ -71,7 +71,7 @@ const LoginScreen = () => {
             onChange={(e) => setPassword(e.target.value)}
             style={styles.input}
           />
-          <p style={styles.linkText}>
+          <p style={styles.linkText} onClick={goToRegister}>
             New to InternLink? Make account in 1 minute for free!
           </p>
           <button type="submit" style={styles.button}>
