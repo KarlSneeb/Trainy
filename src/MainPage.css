@@ -1,43 +1,114 @@
 /* src/MainPage.css */
+
 .main-container {
-  padding: 20px;
-  font-family: sans-serif;
+  padding: 40px;
+  font-family: "Maven Pro", sans-serif;
+  background: #f9fafb;
+  min-height: 100vh;
 }
 
 .top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
 }
 
 .search-btn {
-  background-color: #2d7a2d;
+  background: linear-gradient(135deg, #4caf50, #2e7d32);
   color: white;
-  padding: 10px 20px;
+  padding: 12px 24px;
   font-weight: bold;
   border: none;
-  border-radius: 25px;
+  border-radius: 30px;
   cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 4px 12px rgba(0, 128, 0, 0.3);
 }
 
 .welcome {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
 }
 
 .section-title {
-  background-color: #e8e8e8;
-  padding: 10px;
-  font-size: 20px;
-  font-weight: bold;
+  background: none;
+  color: #2e7d32;
+  font-size: 26px;
+  font-weight: 700;
   text-align: center;
-  border-radius: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
 }
 
 .internship-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.internship-card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.internship-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.internship-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.internship-card p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.tag {
+  display: inline-block;
+  background: #f1f3f5;
+  border-radius: 30px;
+  padding: 6px 12px;
+  font-size: 13px;
+  margin: 4px 6px 0 0;
+  font-weight: 500;
+  color: #333;
+}
+
+.read-more {
+  color: #2e7d32;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.contact-btn {
+  background: #4caf50;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  width: 100%;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.contact-btn:hover {
+  background: #388e3c;
 }

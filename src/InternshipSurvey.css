@@ -1,0 +1,99 @@
+.survey-container {
+  background-color: #f5f5f5;
+  padding: 30px;
+  border-radius: 30px;
+  font-family: 'Maven Pro', sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.survey-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.survey-group {
+  margin-bottom: 20px;
+}
+
+.survey-label {
+  font-weight: 500;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.survey-select,
+.survey-checkbox-group {
+  width: 100%;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  font-family: 'Maven Pro', sans-serif;
+}
+
+.survey-checkbox-group {
+  background: white;
+  padding: 10px 15px;
+  border-radius: 15px;
+}
+
+.survey-checkbox-label {
+  margin-right: 15px;
+  font-size: 15px;
+}
+
+.months-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.month-label {
+  font-style: italic;
+  font-size: 14px;
+}
+
+.survey-caption {
+  text-align: center;
+  font-size: 16px;
+  margin: 30px 0 20px;
+  font-weight: 400;
+}
+
+.survey-submit-btn {
+  display: block;
+  margin: 0 auto;
+  background-color: #3d6e1e;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 40px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.survey-submit-btn:hover {
+  background-color: #345f19;
+}
+
+@media (max-width: 600px) {
+  .survey-container {
+    padding: 20px;
+  }
+
+  .months-container {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .survey-submit-btn {
+    width: 100%;
+  }
+}

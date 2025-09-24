@@ -1,0 +1,91 @@
+body {
+  font-family: 'Maven Pro', sans-serif;
+  background-color: white;
+  margin: 0;
+  padding: 0;
+}
+
+form.surveyForm {
+  width: 90%;
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 30px;
+  background-color: #f4f4f4; /* light grey pill container */
+  border-radius: 40px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 25px;
+}
+
+.pillbox {
+  background: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  margin: 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pillbox label {
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+.pillOption {
+  background: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  padding: 5px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+select,
+input[type="checkbox"] {
+  margin-left: 5px;
+  font-size: 14px;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.description {
+  text-align: center;
+  color: #355e00;
+  font-size: 14px;
+  margin-top: 25px;
+}
+
+.bottomSection {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.submitButton {
+  background-color: #28a745 !important; /* bright green */
+  color: white !important;
+  font-size: 1.2rem !important;
+  padding: 16px 25px !important;
+  border: 3px solid black !important;
+  border-radius: 25px !important;
+  width: 100% !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 9999 !important;
+}
+
+
+.submitButton:hover {
+  background-color: #218838;
+}

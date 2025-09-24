@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
@@ -12,7 +11,7 @@ const LoginScreen = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    
+
     if (!email || !password) {
       alert("Please fill in all fields.");
       return;
@@ -22,23 +21,16 @@ const LoginScreen = () => {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const uid = userCredential.user.uid;
 
-      const userDocRef = doc(db, "users", uid);
-      const userDoc = await getDoc(userDocRef);
+      // Fetch survey responses from Firestore
+      const surveyRef = doc(db, "surveyResponses", uid);
+      const surveySnap = await getDoc(surveyRef);
 
-      if (userDoc.exists()) {
-        const data = userDoc.data();
-        if (
-          data.field && data.location && data.availability &&
-          data.shiftHours && data.paid !== undefined && data.companySize
-        ) {
-          // All survey fields are filled
-          navigate("/main");
-        } else {
-          // Incomplete survey
-          navigate("/choose");
-        }
+      if (surveySnap.exists()) {
+        const surveyData = surveySnap.data();
+        // Survey exists → go straight to MainPage with filters
+        navigate("/main", { state: { profileFilters: surveyData } });
       } else {
-        // New user, send to survey
+        // Survey does not exist → go to choice page
         navigate("/choose");
       }
     } catch (error) {

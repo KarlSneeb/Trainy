@@ -16,3 +16,8 @@ const InternshipCard = ({ title, imageUrl, description, link }) => {
 };
 
 export default InternshipCard;
+.searchall-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0.5cm; /* ✅ half a centimeter gap */
+}
