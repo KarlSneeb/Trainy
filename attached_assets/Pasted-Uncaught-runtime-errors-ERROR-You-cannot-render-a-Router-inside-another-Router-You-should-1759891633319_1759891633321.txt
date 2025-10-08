@@ -1,0 +1,38 @@
+Uncaught runtime errors:
+×
+ERROR
+You cannot render a <Router> inside another <Router>. You should never have more than one in your app.
+    at invariant (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:72886:11)
+    at Router (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:77829:3)
+    at renderWithHooks (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:59556:22)
+    at mountIndeterminateComponent (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:63528:17)
+    at beginWork (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:64831:20)
+    at HTMLUnknownElement.callCallback (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:49812:18)
+    at Object.invokeGuardedCallbackDev (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:49856:20)
+    at invokeGuardedCallback (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:49913:35)
+    at beginWork$1 (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:69812:11)
+    at performUnitOfWork (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:69060:16)
+ERROR
+You cannot render a <Router> inside another <Router>. You should never have more than one in your app.
+    at invariant (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:72886:11)
+    at Router (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:77829:3)
+    at renderWithHooks (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:59556:22)
+    at mountIndeterminateComponent (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:63528:17)
+    at beginWork (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:64831:20)
+    at HTMLUnknownElement.callCallback (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:49812:18)
+    at Object.invokeGuardedCallbackDev (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:49856:20)
+    at invokeGuardedCallback (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:49913:35)
+    at beginWork$1 (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:69812:11)
+    at performUnitOfWork (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:69060:16)
+ERROR
+You cannot render a <Router> inside another <Router>. You should never have more than one in your app.
+    at invariant (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:72886:11)
+    at Router (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:77829:3)
+    at renderWithHooks (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:59556:22)
+    at mountIndeterminateComponent (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:63528:17)
+    at beginWork (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:64831:20)
+    at beginWork$1 (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:69790:18)
+    at performUnitOfWork (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:69060:16)
+    at workLoopSync (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:68983:9)
+    at renderRootSync (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:68956:11)
+    at recoverFromConcurrentError (https://9e1bf7f8-fd6c-4d63-ace3-5caa3c3bb16f-00-e7riixywqn7e.picard.replit.dev:5000/static/js/bundle.js:68448:24)
