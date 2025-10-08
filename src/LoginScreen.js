@@ -28,7 +28,7 @@ const LoginScreen = () => {
       if (surveySnap.exists()) {
         const surveyData = surveySnap.data();
         // Survey exists → go straight to MainPage with filters
-        navigate("/main", { state: { profileFilters: surveyData } });
+        navigate("/mainpage", { state: { profileFilters: surveyData } });
       } else {
         // Survey does not exist → go to choice page
         navigate("/choose");

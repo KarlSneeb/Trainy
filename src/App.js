@@ -10,10 +10,6 @@ import "./styles.css";
 import SearchAll from "./SearchAll";
 import BulkAddFromCSV from "./BulkAddFromCSV";
 
-<Routes>
-  {/* your existing routes */}
-  <Route path="/uploadcsv" element={<BulkAddFromCSV />} />
-</Routes>
 function App() {
   return (
     <Router>
@@ -21,11 +17,12 @@ function App() {
         <Routes>
           <Route path="/" element={<LoginScreen />} />
           <Route path="/register" element={<RegisterScreen />} />
-          <Route path="/main" element={<MainPage />} />
+          <Route path="/mainpage" element={<MainPage />} />
           <Route path="/profile" element={<UserProfileForm />} />
           <Route path="/choose" element={<SurveyChoiceScreen />} />
           <Route path="/survey" element={<SurveyForm />} />
           <Route path="/searchall" element={<SearchAll />} />
+          <Route path="/uploadcsv" element={<BulkAddFromCSV />} />
         </Routes>
       </div>
     </Router>

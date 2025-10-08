@@ -31,8 +31,9 @@ const SurveyForm = () => {
     e.preventDefault();
     const user = auth.currentUser;
     if (user) {
+      console.log("Submitting survey for:", user.uid, formData); // debug
       await setDoc(doc(db, "surveyResponses", user.uid), formData);
-      navigate("/mainpage");
+      navigate("/main"); // ✅ updated to match App.js route
     }
   };
 
@@ -57,8 +58,8 @@ const SurveyForm = () => {
           <option value="Finance">Finance</option>
           <option value="Public Policy">Public Policy</option>
           <option value="Athletics">Athletics</option>
-          <option value="Volunteering">Volunteering</option> {/* ✅ new */}
-          <option value="Other">Other</option> {/* ✅ new */}
+          <option value="Volunteering">Volunteering</option>
+          <option value="Other">Other</option>
         </select>
 
         {/* Location */}
@@ -79,18 +80,8 @@ const SurveyForm = () => {
         <label>Availability (select all that apply):</label>
         <div className="checkbox-group">
           {[
-            "January",
-            "February",
-            "March",
-            "April",
-            "May",
-            "June",
-            "July",
-            "August",
-            "September",
-            "October",
-            "November",
-            "December",
+            "January","February","March","April","May","June",
+            "July","August","September","October","November","December",
           ].map((month) => (
             <label key={month}>
               <input

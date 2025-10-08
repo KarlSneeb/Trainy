@@ -1,7 +1,7 @@
 // TheFounderAdminPage.js
 import React, { useState } from "react";
 import { auth, db } from "./firebase";
-import { collection, addDoc } from "firebase/firestore";
+import { collection, doc, getDoc, setDoc } from "firebase/firestore";
 import Papa from "papaparse"; // npm install papaparse
 import { useNavigate } from "react-router-dom";
 
@@ -30,13 +30,33 @@ const TheFounderAdminPage = () => {
       skipEmptyLines: true,
       complete: async (results) => {
         try {
-          const colRef = collection(db, "internships");
           for (let row of results.data) {
-            // Convert availability and paid to arrays if needed
+            // Convert availability and paid to arrays
             if (row.availability) row.availability = row.availability.split(",");
             if (row.paid) row.paid = row.paid.split(",");
-            await addDoc(colRef, row);
+
+            // Generate a deterministic unique ID for the internship
+            const id = row.title.replace(/\s+/g, "_").toLowerCase(); // can customize if needed
+            const docRef = doc(db, "internships", id);
+
+            const docSnap = await getDoc(docRef);
+            if (!docSnap.exists()) {
+              // If it doesn't exist, create it
+              await setDoc(docRef, row);
+            } else {
+              // Only update if any field changed
+              const existing = docSnap.data();
+              let changed = false;
+              for (let key in row) {
+                if (JSON.stringify(row[key]) !== JSON.stringify(existing[key])) {
+                  changed = true;
+                  break;
+                }
+              }
+              if (changed) await setDoc(docRef, row);
+            }
           }
+
           setMessage("CSV uploaded successfully!");
         } catch (err) {
           console.error(err);
@@ -51,4 +71,15 @@ const TheFounderAdminPage = () => {
   };
 
   return (
-    <div
+    <div style={{ padding: "20px" }}>
+      <h1>Admin Upload Page</h1>
+      <input type="file" accept=".csv" onChange={handleFileChange} />
+      <button onClick={handleUpload} style={{ marginLeft: "10px" }}>
+        Upload CSV
+      </button>
+      {message && <p>{message}</p>}
+    </div>
+  );
+};
+
+export default TheFounderAdminPage;
