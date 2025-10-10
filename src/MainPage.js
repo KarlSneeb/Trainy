@@ -1,40 +1,14 @@
-// MainPage.js
 import React, { useEffect, useState } from "react";
 import { db, auth } from "./firebase";
-import { collection, getDocs, doc, getDoc, addDoc } from "firebase/firestore";
-// removed unused useNavigate import
-import Papa from "papaparse"; // ✅ npm install papaparse
-import "./MainPage.css";
+import { collection, getDocs, doc, getDoc } from "firebase/firestore";
+import { useNavigate } from "react-router-dom";
 import Card from "./Card";
+import "./MainPage.css";
 
 const MainPage = () => {
-  const [internships, setInternships] = useState([]);
+  const [filteredInternships, setFilteredInternships] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [csvFile, setCsvFile] = useState(null);
-  const [uploadMsg, setUploadMsg] = useState("");
-  // removed unused navigate variable
-
-  // --- DATA SHAPE CHECK ---
-  useEffect(() => {
-    const checkDataShape = async () => {
-      try {
-        const user = auth.currentUser;
-        if (!user) return;
-
-        const userDoc = await getDoc(doc(db, "surveyResponses", user.uid));
-        if (!userDoc.exists()) return;
-
-        const snapshot = await getDocs(collection(db, "internships"));
-        if (snapshot.empty) return;
-
-        console.log("Sample internship:", snapshot.docs[0].data());
-      } catch (err) {
-        console.error("Error checking data shape:", err.message || err, err.code || "");
-      }
-    };
-
-    checkDataShape();
-  }, []);
+  const navigate = useNavigate();
 
   // --- FETCH FILTERED INTERNSHIPS ---
   useEffect(() => {
@@ -59,7 +33,7 @@ const MainPage = () => {
           }
         });
 
-        setInternships(matched);
+        setFilteredInternships(matched);
         setLoading(false);
       } catch (error) {
         console.error("Error fetching internships:", error.message || error, error.code || "");
@@ -146,68 +120,23 @@ const MainPage = () => {
     return fieldMatch && score >= 3;
   };
 
-  // --- CSV Upload ---
-  const handleFileChange = (e) => {
-    setCsvFile(e.target.files[0]);
-  };
-
-  const handleUpload = () => {
-    if (!csvFile) {
-      setUploadMsg("Please select a CSV file first.");
-      return;
-    }
-
-    Papa.parse(csvFile, {
-      header: true,
-      skipEmptyLines: true,
-      complete: async (results) => {
-        try {
-          const colRef = collection(db, "internships");
-          for (let row of results.data) {
-            if (row.availability) row.availability = row.availability.split(",").map((s) => s.trim());
-            if (row.paid) row.paid = row.paid.split(",").map((s) => s.trim());
-            if (row.companySize) row.companySize = row.companySize.split(",").map((s) => s.trim());
-            await addDoc(colRef, row);
-          }
-          setUploadMsg("✅ CSV uploaded successfully!");
-        } catch (err) {
-          console.error(err);
-          setUploadMsg("❌ Error uploading CSV.");
-        }
-      },
-      error: (err) => {
-        console.error(err);
-        setUploadMsg("❌ Error parsing CSV.");
-      },
-    });
-  };
-
-  if (loading) return <p>Loading internships...</p>;
+  if (loading) return <div className="loading">Loading internships...</div>;
 
   return (
     <div className="mainpage-container">
-      <h1 className="mainpage-title">Recommended Internships</h1>
+      <div className="top-bar">
+        <h2 className="welcome">Welcome to Trainy</h2>
+        <button className="search-btn" onClick={() => navigate("/searchall")}>
+          Search All Internships
+        </button>
+      </div>
 
-      {/* Admin Upload Section - only for your UID */}
-      {auth.currentUser?.uid === "gku7gt4lvKMm9rfMcirtMR9JMII2" && (
-        <div className="admin-upload-container">
-          <h2>Admin Upload</h2>
-          <input type="file" accept=".csv" onChange={handleFileChange} />
-          <button className="upload-btn" onClick={handleUpload}>
-            Upload Internships from CSV
-          </button>
-          {uploadMsg && <p className="upload-msg">{uploadMsg}</p>}
-        </div>
-      )}
+      <h3 className="section-title">Recommended for You</h3>
 
       <div className="internship-grid">
-        {internships.length > 0 ? (
-          internships.map((internship) => (
-            <Card key={internship.id} internship={internship} />
-          ))
-        ) : (
-          <p>No internships match your preferences yet.</p>
-        )}
+        {filteredInternships.map((internship) => (
+          <Card key={internship.id} internship={internship} />
+        ))}
       </div>
     </div>
   );
