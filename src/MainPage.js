@@ -2,12 +2,12 @@ import React, { useEffect, useState } from "react";
 import { db, auth } from "./firebase";
 import { collection, getDocs, doc, getDoc } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
-import Card from "./Card";
 import "./MainPage.css";
 
 const MainPage = () => {
   const [filteredInternships, setFilteredInternships] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [expandedCards, setExpandedCards] = useState({});
   const navigate = useNavigate();
 
   // --- FETCH FILTERED INTERNSHIPS ---
@@ -65,9 +65,9 @@ const MainPage = () => {
       const digits = String(v).replace(/[^\d]/g, "");
       const num = parseInt(digits, 10);
       if (!Number.isNaN(num)) {
-        if (num <= 6) return "one";    // 5 hrs
-        if (num <= 12) return "two";   // 10 hrs
-        return "three";                // 15+
+        if (num <= 6) return "one"; // 5 hrs
+        if (num <= 12) return "two"; // 10 hrs
+        return "three"; // 15+
       }
       const s = String(v).toLowerCase();
       if (s.includes("one") || s.includes("5")) return "one";
@@ -83,8 +83,11 @@ const MainPage = () => {
       score++;
       fieldMatch = true;
     }
-    if (filters.location && internship.location &&
-        String(internship.location) === String(filters.location)) {
+    if (
+      filters.location &&
+      internship.location &&
+      String(internship.location) === String(filters.location)
+    ) {
       score++;
     }
     const filterShift = getShiftKey(filters.shiftHours, filters);
@@ -120,6 +123,10 @@ const MainPage = () => {
     return fieldMatch && score >= 3;
   };
 
+  const toggleExpand = (id) => {
+    setExpandedCards((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   if (loading) return <div className="loading">Loading internships...</div>;
 
   return (
@@ -134,9 +141,40 @@ const MainPage = () => {
       <h3 className="section-title">Recommended for You</h3>
 
       <div className="internship-grid">
-        {filteredInternships.map((internship) => (
-          <Card key={internship.id} internship={internship} />
-        ))}
+        {filteredInternships.map((internship) => {
+          const isExpanded = expandedCards[internship.id];
+          return (
+            <div key={internship.id} className="intern-card">
+              {internship.imageUrl && (
+                <img src={internship.imageUrl} alt={internship.title} className="intern-img" />
+              )}
+
+              <h3 className="intern-title">{internship.title}</h3>
+              <p className={`intern-description ${isExpanded ? "expanded" : ""}`}>
+                {internship.description}
+              </p>
+
+              <button className="read-more" onClick={() => toggleExpand(internship.id)}>
+                {isExpanded ? "Show Less" : "Read More"}
+              </button>
+
+              <div className="pillbox-container">
+                {internship.field && <div className="pillbox">{internship.field}</div>}
+                {internship.location && <div className="pillbox">{internship.location}</div>}
+                {internship.paid && <div className="pillbox">{internship.paid}</div>}
+                {internship.companySize && <div className="pillbox">{internship.companySize}</div>}
+                {internship.shiftHours && <div className="pillbox">{internship.shiftHours}</div>}
+              </div>
+
+              <button
+                className="connect-button"
+                onClick={() => window.open(internship.link, "_blank")}
+              >
+                Connect Me
+              </button>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
