@@ -1,10 +1,12 @@
-// SearchAll.js
 import React, { useState } from "react";
+import { db } from "./firebase";
+import { collection, getDocs, query } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
+import { Home } from "lucide-react";
 import "./searchall.css";
-import { Home } from "lucide-react"; // ✅ sleek icon
 
-function SearchAll() {
+const SearchAll = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     field: "",
     location: "",
@@ -14,178 +16,196 @@ function SearchAll() {
     companySize: [],
   });
 
-  const navigate = useNavigate();
+  const [results, setResults] = useState([]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
+
     if (type === "checkbox") {
       setFormData((prev) => {
-        const current = prev[name] || [];
-        return {
-          ...prev,
-          [name]: checked
-            ? [...current, value]
-            : current.filter((v) => v !== value),
-        };
+        const updated = checked
+          ? [...prev[name], value]
+          : prev[name].filter((v) => v !== value);
+        return { ...prev, [name]: updated };
       });
     } else {
       setFormData((prev) => ({ ...prev, [name]: value }));
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    navigate("/mainpage", { state: { filters: formData } });
+    const internshipsRef = collection(db, "internships");
+    const q = query(internshipsRef);
+    const querySnapshot = await getDocs(q);
+    const filtered = [];
+
+    querySnapshot.forEach((doc) => {
+      const data = doc.data();
+      filtered.push({ id: doc.id, ...data });
+    });
+
+    setResults(filtered);
+    navigate("/mainpage");
+  };
+
+  const goToHome = () => {
+    navigate("/mainpage");
   };
 
   return (
-    <div className="searchall-container">
-      <div className="searchall-topbar">
-        <button className="home-btn" onClick={() => navigate("/mainpage")}>
-          <Home size={24} className="home-icon" />
-          <span>Home</span>
-        </button>
-        <h1 className="searchall-title">Search All Internships</h1>
+    <div className="searchall-page">
+      <div className="searchall-container">
+        <div className="searchall-header">
+          <div className="searchall-title-container">
+            <h2 className="searchall-title">Search All Internships</h2>
+            <button className="home-button" onClick={goToHome}>
+              <Home className="home-icon" />
+            </button>
+          </div>
+        </div>
+
+        <form onSubmit={handleSubmit} className="searchall-form">
+          <div className="searchall-field">
+            <label>Desired internship field:</label>
+            <select name="field" value={formData.field} onChange={handleChange}>
+              <option value="">Select</option>
+              {[
+                "Tech",
+                "Business",
+                "Medicine",
+                "Law",
+                "Journalism",
+                "Engineering",
+                "Finance",
+                "Public Policy",
+                "Athletics",
+                "Volunteering",
+                "Other",
+              ].map((f) => (
+                <option key={f} value={f}>
+                  {f}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="searchall-field">
+            <label>Internship location:</label>
+            <select
+              name="location"
+              value={formData.location}
+              onChange={handleChange}
+            >
+              <option value="">Select</option>
+              <option value="Local">Local</option>
+              <option value="Remote">Remote</option>
+              <option value="Either">Either</option>
+            </select>
+          </div>
+
+          <div className="searchall-field">
+            <label>Availability:</label>
+            <div className="pillbox-group">
+              {[
+                "January",
+                "February",
+                "March",
+                "April",
+                "May",
+                "June",
+                "July",
+                "August",
+                "September",
+                "October",
+                "November",
+                "December",
+              ].map((month) => (
+                <label key={month} className="pillbox">
+                  <input
+                    type="checkbox"
+                    name="availability"
+                    value={month}
+                    onChange={handleChange}
+                  />
+                  {month}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div className="searchall-field">
+            <label>Shift hours:</label>
+            <div className="pillbox-group">
+              {["One Period", "Two Periods", "Three Periods"].map((h) => (
+                <label key={h} className="pillbox">
+                  <input
+                    type="radio"
+                    name="shiftHours"
+                    value={h}
+                    onChange={handleChange}
+                  />
+                  {h}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div className="searchall-field">
+            <label>Paid:</label>
+            <div className="pillbox-group">
+              {["Yes", "No"].map((p) => (
+                <label key={p} className="pillbox">
+                  <input
+                    type="checkbox"
+                    name="paid"
+                    value={p}
+                    onChange={handleChange}
+                  />
+                  {p}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div className="searchall-field">
+            <label>Company size:</label>
+            <div className="pillbox-group">
+              {["Small", "Medium", "Large"].map((size) => (
+                <label key={size} className="pillbox">
+                  <input
+                    type="checkbox"
+                    name="companySize"
+                    value={size}
+                    onChange={handleChange}
+                  />
+                  {size}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <p className="survey-description">
+            This survey searches our full internship library — independent of
+            your profile preferences.
+          </p>
+
+          <button type="submit" className="searchall-button">
+            Let&apos;s Go!
+          </button>
+        </form>
+
+        <div className="searchall-results">
+          {results.map((item) => (
+            <div key={item.id} className="internship-card">
+              <h3>{item.title || item.id}</h3>
+              <p>{item.description || "No description available."}</p>
+            </div>
+          ))}
+        </div>
       </div>
-
-      <form className="searchall-form" onSubmit={handleSubmit}>
-        {/* Field */}
-        <div className="form-section">
-          <label>Desired Internship Field</label>
-          <select
-            name="field"
-            value={formData.field}
-            onChange={handleChange}
-            className="pillbox"
-          >
-            <option value="">Select</option>
-            <option>Tech</option>
-            <option>Business</option>
-            <option>Medicine</option>
-            <option>Law</option>
-            <option>Journalism</option>
-            <option>Engineering</option>
-            <option>Finance</option>
-            <option>Public Policy</option>
-            <option>Athletics</option>
-          </select>
-        </div>
-
-        {/* Location */}
-        <div className="form-section">
-          <label>Internship Location</label>
-          <select
-            name="location"
-            value={formData.location}
-            onChange={handleChange}
-            className="pillbox"
-          >
-            <option value="">Select</option>
-            <option>Local</option>
-            <option>Remote</option>
-            <option>Either</option>
-          </select>
-        </div>
-
-        {/* Availability */}
-        <div className="form-section">
-          <label>Availability</label>
-          <div className="checkbox-group">
-            {[
-              "January",
-              "February",
-              "March",
-              "April",
-              "May",
-              "June",
-              "July",
-              "August",
-              "September",
-              "October",
-              "November",
-              "December",
-            ].map((month) => (
-              <label key={month} className="checkbox-pill">
-                <input
-                  type="checkbox"
-                  name="availability"
-                  value={month}
-                  checked={formData.availability.includes(month)}
-                  onChange={handleChange}
-                />
-                {month}
-              </label>
-            ))}
-          </div>
-        </div>
-
-        {/* Shift Hours */}
-        <div className="form-section">
-          <label>Shift Hours</label>
-          <div className="radio-group">
-            {[
-              "One Period (5 hrs/week or 75 hrs/semester)",
-              "Two Periods (10 hrs/week or 150 hrs/semester)",
-              "Three Periods (15 hrs/week or 225 hrs/semester)",
-            ].map((option) => (
-              <label key={option} className="radio-pill">
-                <input
-                  type="radio"
-                  name="shiftHours"
-                  value={option}
-                  checked={formData.shiftHours === option}
-                  onChange={handleChange}
-                />
-                {option}
-              </label>
-            ))}
-          </div>
-        </div>
-
-        {/* Paid */}
-        <div className="form-section">
-          <label>Paid</label>
-          <div className="checkbox-group">
-            {["Yes", "No"].map((option) => (
-              <label key={option} className="checkbox-pill">
-                <input
-                  type="checkbox"
-                  name="paid"
-                  value={option}
-                  checked={formData.paid.includes(option)}
-                  onChange={handleChange}
-                />
-                {option}
-              </label>
-            ))}
-          </div>
-        </div>
-
-        {/* Company Size */}
-        <div className="form-section">
-          <label>Company Size</label>
-          <div className="checkbox-group">
-            {["Small", "Medium", "Large"].map((size) => (
-              <label key={size} className="checkbox-pill">
-                <input
-                  type="checkbox"
-                  name="companySize"
-                  value={size}
-                  checked={formData.companySize.includes(size)}
-                  onChange={handleChange}
-                />
-                {size}
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <button type="submit" className="go-btn">
-          Let's Go
-        </button>
-      </form>
     </div>
   );
-}
+};
 
 export default SearchAll;

@@ -3,6 +3,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "./firebase";
 import { useNavigate } from "react-router-dom";
+import "./LoginScreen.css";
 
 const LoginScreen = () => {
   const [email, setEmail] = useState("");
@@ -21,16 +22,13 @@ const LoginScreen = () => {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const uid = userCredential.user.uid;
 
-      // Fetch survey responses from Firestore
       const surveyRef = doc(db, "surveyResponses", uid);
       const surveySnap = await getDoc(surveyRef);
 
       if (surveySnap.exists()) {
         const surveyData = surveySnap.data();
-        // Survey exists → go straight to MainPage with filters
         navigate("/mainpage", { state: { profileFilters: surveyData } });
       } else {
-        // Survey does not exist → go to choice page
         navigate("/choose");
       }
     } catch (error) {
@@ -44,89 +42,35 @@ const LoginScreen = () => {
   };
 
   return (
-    <div style={styles.page}>
-      <h2 style={styles.welcome}>Welcome to InternLink</h2>
-      <div style={styles.card}>
-        <h3 style={styles.title}>Login</h3>
+    <div className="login-page">
+      <h1 className="trainy-title">Trainy</h1>
+      <div className="login-card">
+        <h3 className="login-title">Sign In</h3>
         <form onSubmit={handleLogin}>
           <input
             type="email"
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            style={styles.input}
+            className="login-input"
           />
           <input
             type="password"
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            style={styles.input}
+            className="login-input"
           />
-          <p style={styles.linkText} onClick={goToRegister}>
-            New to InternLink? Make account in 1 minute for free!
+          <p className="login-link" onClick={goToRegister}>
+            New to Trainy? Create an account for free.
           </p>
-          <button type="submit" style={styles.button}>
-            Lets Go!
+          <button type="submit" className="login-button">
+            Let’s Go
           </button>
         </form>
       </div>
     </div>
   );
-};
-
-const styles = {
-  page: {
-    maxWidth: "350px",
-    margin: "40px auto",
-    fontFamily: "'Maven Pro', sans-serif",
-  },
-  welcome: {
-    fontWeight: "600",
-    fontSize: "18px",
-    marginBottom: "20px",
-    textAlign: "center",
-  },
-  card: {
-    backgroundColor: "white",
-    padding: "25px 30px",
-    borderRadius: "30px",
-    boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-  },
-  title: {
-    fontWeight: "600",
-    fontSize: "20px",
-    marginBottom: "15px",
-    textAlign: "center",
-  },
-  input: {
-    width: "100%",
-    padding: "10px 15px",
-    marginBottom: "12px",
-    borderRadius: "8px",
-    border: "none",
-    backgroundColor: "#f0f0f0",
-    fontSize: "15px",
-    boxSizing: "border-box",
-  },
-  linkText: {
-    color: "green",
-    fontSize: "14px",
-    marginBottom: "20px",
-    textAlign: "center",
-    cursor: "pointer",
-  },
-  button: {
-    width: "100%",
-    padding: "12px",
-    backgroundColor: "green",
-    color: "white",
-    fontWeight: "700",
-    fontSize: "16px",
-    borderRadius: "8px",
-    border: "none",
-    cursor: "pointer",
-  },
 };
 
 export default LoginScreen;

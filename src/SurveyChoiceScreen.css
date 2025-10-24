@@ -1,0 +1,73 @@
+/* src/SurveyChoiceScreen.css */
+
+.choice-container {
+  min-height: 100vh;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "Maven Pro", sans-serif;
+}
+
+.trainy-header {
+  font-size: 48px;
+  color: #2e8b57;
+  opacity: 0.9;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+.choice-card {
+  background-color: #f9fafb;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 90%;
+  max-width: 420px;
+}
+
+.choice-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.choice-subtitle {
+  font-size: 15px;
+  margin-bottom: 30px;
+  color: #555;
+}
+
+.choice-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.choice-btn.primary {
+  background-color: #2e8b57;
+  color: #fff;
+}
+
+.choice-btn.primary:hover {
+  background-color: #267748;
+}
+
+.choice-btn.secondary {
+  background-color: #e6e6e6;
+  color: #333;
+}
+
+.choice-btn.secondary:hover {
+  background-color: #d4d4d4;
+}
